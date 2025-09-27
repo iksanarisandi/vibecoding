@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding Basic Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #F9FAFB;
+            color: #111827;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 120px 0;
+            background: linear-gradient(135deg, #F9FAFB 0%, #FFFFFF 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #111827;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #6B7280;
+            margin-bottom: 48px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #2563EB;
+            color: white;
+            padding: 16px 32px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .cta-button:hover {
+            background-color: #1D4ED8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Introduction Section */
+        .introduction {
+            padding: 80px 0;
+            background-color: #FFFFFF;
+        }
+
+        .introduction .container {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .introduction h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: #111827;
+        }
+
+        .introduction p {
+            font-size: 1.125rem;
+            color: #374151;
+            line-height: 1.8;
+        }
+
+        /* Roadmap Section */
+        .roadmap {
+            padding: 80px 0;
+            background-color: #F9FAFB;
+        }
+
+        .roadmap h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+            color: #111827;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .roadmap-card {
+            background: #FFFFFF;
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .roadmap-card .icon {
+            font-size: 3rem;
+            color: #2563EB;
+            margin-bottom: 24px;
+        }
+
+        .roadmap-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #111827;
+        }
+
+        .roadmap-card p {
+            color: #6B7280;
+            line-height: 1.7;
+        }
+
+        /* Tools Section */
+        .tools {
+            padding: 80px 0;
+            background-color: #FFFFFF;
+        }
+
+        .tools h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+            color: #111827;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .tool-card {
+            background: #FFFFFF;
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+        }
+
+        .tool-logo {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 16px;
+            fill: #2563EB;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-color: #2563EB;
+        }
+
+        .tool-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #111827;
+        }
+
+        .tool-card p {
+            color: #6B7280;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .final-cta p {
+            font-size: 1.125rem;
+            margin-bottom: 48px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button-white {
+            display: inline-block;
+            background-color: #FFFFFF;
+            color: #2563EB;
+            padding: 16px 32px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .tools-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.125rem;
+            }
+
+            .introduction h2,
+            .roadmap h2,
+            .tools h2,
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+
+            .roadmap-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .roadmap-card,
+            .tool-card {
+                padding: 24px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .hero,
+            .introduction,
+            .roadmap,
+            .tools,
+            .final-cta {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .introduction h2,
+            .roadmap h2,
+            .tools h2,
+            .final-cta h2 {
+                font-size: 1.75rem;
+            }
+
+            .cta-button,
+            .cta-button-white {
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Vibe Coding Basic Guide</h1>
+            <p>Wujudkan idemu, mari ngeprompt bersamaku.</p>
+            <a href="#roadmap" class="cta-button">Mulai Belajar Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="introduction">
+        <div class="container">
+            <h2>Apa itu Vibe Coding?</h2>
+            <p>Vibe Coding adalah alur kerja modern dimana kamu mengubah ide menjadi aplikasi fungsional dengan bantuan AI. Fokusmu bukan lagi menulis kode baris per baris, melainkan merancang perintah (prompt) yang detail untuk diproses oleh AI. Panduan ini akan membawamu melalui setiap langkah, dari brainstorming ide hingga deployment, semuanya dipercepat oleh tools AI terkini.</p>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="roadmap">
+        <div class="container">
+            <h2>Alur Kerja Vibe Coding</h2>
+            <div class="roadmap-grid">
+                <div class="roadmap-card">
+                    <div class="icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Ideasi & Prompt</h3>
+                    <p>Brainstorming ide, memvalidasinya, dan merancang prompt yang detail dengan bantuan AI seperti ChatGPT atau Gemini.</p>
+                </div>
+
+                <div class="roadmap-card">
+                    <div class="icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3>Generasi UI</h3>
+                    <p>Mengubah prompt menjadi antarmuka (UI) fungsional menggunakan platform seperti v0.dev, Lovable, atau Bolt.</p>
+                </div>
+
+                <div class="roadmap-card">
+                    <div class="icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Deployment</h3>
+                    <p>Menghubungkan hasil ke GitHub dan mendeploy aplikasi secara instan melalui Vercel atau Netlify.</p>
+                </div>
+
+                <div class="roadmap-card">
+                    <div class="icon">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <h3>Kustomisasi Lokal</h3>
+                    <p>Menyempurnakan detail dan menambah logika kompleks menggunakan editor kode AI-native seperti Cursor atau VS Code + Copilot.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="tools">
+        <div class="container">
+            <h2>Peralatan Wajib untuk Vibe Coding</h2>
+            <div class="tools-grid">
+                <a href="https://cursor.sh" target="_blank" class="tool-card">
+                    <svg class="tool-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0L1.608 6v12L12 24l10.392-6V6L12 0zm-1.064 1.864L12 1.5l1.064.364 8.872 5.126v9.02L12 21.136 2.064 16.01V7.99l8.872-5.126z"/>
+                    </svg>
+                    <h3>Cursor</h3>
+                    <p>Editor kode AI-native yang dirancang untuk programming berpasangan dengan AI.</p>
+                </a>
+
+                <a href="https://s.id/warpid" target="_blank" class="tool-card">
+                    <svg class="tool-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 3h18v18H3V3zm2 2v14h14V5H5zm2 2h10v2H7V7zm0 4h10v2H7v-2zm0 4h6v2H7v-2z"/>
+                    </svg>
+                    <h3>Warp</h3>
+                    <p>Terminal modern super cepat dengan fitur AI dan kolaborasi yang terintegrasi.</p>
+                </a>
+
+                <a href="https://v0.dev" target="_blank" class="tool-card">
+                    <svg class="tool-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.572 0c-.176 0-.31.016-.396.016C5.326.016.163 5.163.163 11.008c0 5.845 5.163 11.007 11.009 11.007.835 0 1.685-.066 2.503-.196 6.425-1.018 10.651-6.906 9.632-13.331C22.289 2.063 17.284-1.13 11.572 0Z"/>
+                    </svg>
+                    <h3>v0 by Vercel</h3>
+                    <p>Platform AI generatif untuk membuat UI berbasis React + Tailwind CSS dari perintah teks.</p>
+                </a>
+
+                <a href="https://copilot.github.com" target="_blank" class="tool-card">
+                    <svg class="tool-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297"/>
+                    </svg>
+                    <h3>GitHub Copilot</h3>
+                    <p>AI pair programmer paling populer yang terintegrasi langsung di dalam editor kodemu.</p>
+                </a>
+
+                <a href="https://gemini.google.com" target="_blank" class="tool-card">
+                    <svg class="tool-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0L7.875 8.969 0 12l7.875 3.031L12 24l4.125-8.969L24 12l-7.875-3.031L12 0z"/>
+                    </svg>
+                    <h3>Gemini</h3>
+                    <p>Model AI konversasional dari Google, sangat baik untuk brainstorming ide dan membuat prompt.</p>
+                </a>
+
+                <a href="https://vercel.com" target="_blank" class="tool-card">
+                    <svg class="tool-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 22.525H0l12-21.05 12 21.05z"/>
+                    </svg>
+                    <h3>Vercel</h3>
+                    <p>Platform deployment pilihan untuk hosting aplikasi web modern dengan integrasi Git yang mulus.</p>
+                </a>
+
+                <a href="https://github.com" target="_blank" class="tool-card">
+                    <svg class="tool-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297"/>
+                    </svg>
+                    <h3>GitHub</h3>
+                    <p>Platform kolaborasi kode dan version control terpopuler untuk developer di seluruh dunia.</p>
+                </a>
+
+                <a href="https://netlify.com" target="_blank" class="tool-card">
+                    <svg class="tool-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6.49 19.04h-.23L5.13 17.9v-.23l1.73-1.71h1.2l.15.15v1.2L6.5 19.04ZM5.13 6.31V6.1l1.13-1.13h.23L8.2 6.68v1.2l-.15.15h-1.2L5.13 6.31Zm9.96 9.09h-1.65l-.14-.13v-3.83c0-.68-.27-1.2-1.1-1.23-.42 0-.9 0-1.43.02l-.07.08v4.96l-.14.14H8.9l-.13-.14V8.73l.13-.14h3.7a2.6 2.6 0 0 1 2.61 2.6v4.08l-.13.14Zm-8.37-2.44H.14L0 12.82v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14Zm17.14 0h-6.58l-.14-.14v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14ZM11.05 6.55V1.64l.14-.14h1.65l.14.14v4.9l-.14.14h-1.65l-.14-.13Zm0 15.81v-4.9l.14-.14h1.65l.14.13v4.91l-.14.14h-1.65l-.14-.14Z"/>
+                    </svg>
+                    <h3>Netlify</h3>
+                    <p>Platform hosting dan deployment otomatis untuk aplikasi web modern dengan integrasi Git.</p>
+                </a>
+
+                <a href="https://chat.openai.com" target="_blank" class="tool-card">
+                    <svg class="tool-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142-.0804 4.7783 2.7582a.7948.7948 0 0 0 .7854 0l5.8285-3.3658.0157.0282v2.3376a.0804.0804 0 0 1-.0284.0637L9.6801 19.9637a4.4755 4.4755 0 0 1-6.1017-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7948.7948 0 0 0 .3927.6813l5.8285 3.3658-2.02 1.1686a.0804.0804 0 0 1-.071 0L4.176 15.0045A4.504 4.504 0 0 1 2.3408 7.8956zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0804.0804 0 0 1 .071 0l4.8955 2.827A4.504 4.504 0 0 1 18.2421 18.1162a.0804.0804 0 0 1-.0284-.0637v-5.8285a.7948.7948 0 0 0-.3927-.6813zm2.0107-3.0231l-.142.0804L15.9101 11.39a.7948.7948 0 0 0-.7854 0l-5.8285-3.3658-.0157-.0282V5.6684a.0804.0804 0 0 1 .0284-.0637l4.8955-2.827a4.4755 4.4755 0 0 1 6.1017 1.6464zm-14.5369 5.2045a4.4708 4.4708 0 0 1 .5346-3.0137l-.142-.0804-4.7783 2.7582a.7948.7948 0 0 0-.3927.6813v6.7369l-2.02-1.1686a.071.071 0 0 1-.038-.052V8.2206a4.504 4.504 0 0 1 4.4945-4.4944z"/>
+                    </svg>
+                    <h3>ChatGPT</h3>
+                    <p>AI chatbot canggih dari OpenAI untuk brainstorming, problem solving, dan bantuan coding.</p>
+                </a>
+
+                <a href="https://www.anthropic.com/claude-code" target="_blank" class="tool-card">
+                    <svg class="tool-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/>
+                    </svg>
+                    <h3>Claude Code</h3>
+                    <p>Tool coding AI dari Anthropic yang terintegrasi dengan terminal untuk development workflow.</p>
+                </a>
+
+                <a href="https://www.trae.ai" target="_blank" class="tool-card">
+                    <svg class="tool-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 3h18v18H3V3zm2 2v14h14V5H5zm2 2h10v2H7V7zm0 4h10v2H7v-2zm0 4h6v2H7v-2z"/>
+                    </svg>
+                    <h3>Trae</h3>
+                    <p>Editor kode AI gratis dari ByteDance dengan akses unlimited ke GPT-4o dan Claude-3.5-Sonnet.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Siap Memulai Perjalananmu?</h2>
+            <p>Bergabunglah dengan komunitas developer dan antusias AI untuk berdiskusi, berbagi ilmu, dan tumbuh bersama.</p>
+            <a href="https://t.me/vibecodingindonesia" target="_blank" class="cta-button-white">Join Komunitas Vibe Coding</a>
+        </div>
+    </section>
+</body>
+</html>
